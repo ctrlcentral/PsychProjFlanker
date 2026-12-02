@@ -1,1 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://unpkg.com/jspsych@8.3.1"></script>
+  <script src="https://unpkg.com/@jspsych/plugin-html-keyboard-response@2.1.0"></script>
+  <link href="https://unpkg.com/jspsych@8.3.1/css/jspsych.css" rel="stylesheet">
+</head>
 
+<body></body>
+
+<script>
+const jsPsych = initJsPsych();
+
+const timeline = [];
+
+timeline.push({
+  type: jsPsychHtmlKeyboardResponse,
+  stimulus: '<p>Press F for a left-facing target and J for a right-facing target.</p>',
+  choices: ['f', 'j']
+});
+
+timeline.push({
+  type: jsPsychHtmlKeyboardResponse,
+  stimulus: '<div style="font-size:60px;"><<<<<</div>',
+  choices: ['f', 'j'],
+  data: {
+    condition: 'congruent'
+  }
+});
+
+jsPsych.run(timeline);
+</script>
+
+</html>
